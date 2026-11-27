@@ -38,15 +38,5 @@
     "link": "https://apps.ankiweb.net",
     "description": "Ứng dụng flashcard lặp lại ngắt quãng giúp ghi nhớ từ vựng, công thức lâu dài. Đồng bộ đa thiết bị.",
     "createdAt": "2026-11-24T08:00:00.000Z"
-  },
-  {
-    "id": "p1700000000006",
-    "name": "CCleaner Professional - 1 năm",
-    "category": "Tiện ích hệ thống",
-    "price": "199.000đ",
-    "image": "https://placehold.co/640x360/C2185B/FFFFFF/png?text=PC+Cleaner",
-    "link": "https://www.ccleaner.com",
-    "description": "Dọn rác, tăng tốc máy tính, cập nhật driver và phần mềm tự động. Giao diện tiếng Việt dễ dùng.",
-    "createdAt": "2026-11-25T08:00:00.000Z"
   }
 ]
