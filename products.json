@@ -1,15 +1,5 @@
 [
   {
-    "id": "p1700000000002",
-    "name": "ChatGPT Plus - Tài khoản 1 tháng",
-    "category": "Công cụ AI",
-    "price": "450.000đ",
-    "image": "https://placehold.co/640x360/10A37F/FFFFFF/png?text=AI+Assistant",
-    "link": "https://openai.com/chatgpt",
-    "description": "Trợ lý AI viết nội dung, lập trình, phân tích dữ liệu. Tốc độ phản hồi nhanh, dùng được mô hình mới nhất.",
-    "createdAt": "2026-11-21T08:00:00.000Z"
-  },
-  {
     "id": "p1700000000004",
     "name": "GIMP - Chỉnh sửa ảnh chuyên nghiệp",
     "category": "Phần mềm đồ họa",
