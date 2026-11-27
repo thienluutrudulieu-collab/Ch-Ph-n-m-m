@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chợ Phần Mềm - Mua bán phần mềm bản quyền giá tốt</title>
+<meta name="description" content="Chợ Phần Mềm - kho phần mềm bản quyền, công cụ AI, tiện ích giá tốt.">
+<style>
+  :root{
+    --yellow:#FFBA00; --orange:#FF8800; --orange-dark:#E67600;
+    --bg:#F4F4F4; --text:#222; --muted:#777; --border:#E8E8E8;
+    --red:#D0021B; --green:#2E9E44; --radius:10px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Roboto","Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.45}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none;background:none}
+  .container{max-width:1200px;margin:0 auto;padding:0 16px}
+  .hidden{display:none !important}
+
+  /* ===== HEADER ===== */
+  header{position:sticky;top:0;z-index:100;background:var(--yellow);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+  .header-inner{display:flex;align-items:center;gap:16px;height:64px}
+  .logo{font-size:22px;font-weight:900;letter-spacing:.5px;white-space:nowrap;color:#222;display:flex;align-items:center;gap:6px}
+  .logo span{color:#fff;background:var(--orange);padding:2px 8px;border-radius:6px}
+  .search{flex:1;position:relative;max-width:560px}
+  .search input{width:100%;height:40px;border-radius:8px;border:none;padding:0 40px 0 14px;font-size:14px;outline:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+  .search input:focus{box-shadow:0 0 0 2px var(--orange)}
+  .search svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#888}
+  .actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+  .btn-head{display:flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:8px;font-weight:600;font-size:14px;color:#222;white-space:nowrap;transition:background .15s}
+  .btn-head:hover{background:rgba(0,0,0,.08)}
+  .btn-head svg{width:18px;height:18px}
+  .btn-post{background:var(--orange);color:#fff;padding:0 16px;text-transform:uppercase;box-shadow:0 2px 4px rgba(0,0,0,.15)}
+  .btn-post:hover{background:var(--orange-dark)}
+  .admin-badge{font-size:11px;background:#222;color:var(--yellow);padding:2px 8px;border-radius:20px;font-weight:700}
+
+  /* ===== BANNER ===== */
+  .banner{margin:16px 0;border-radius:var(--radius);overflow:hidden;position:relative;
+    background:linear-gradient(115deg,#FFD24D 0%,var(--yellow) 40%,var(--orange) 100%);min-height:190px;display:flex;align-items:center;padding:28px 36px}
+  .banner-text{position:relative;z-index:2;max-width:560px}
+  .banner-text .tag{display:inline-block;background:#fff;color:var(--orange);font-weight:800;font-size:12px;padding:4px 10px;border-radius:20px;margin-bottom:10px}
+  .banner-text h1{font-size:30px;line-height:1.2;font-weight:900;color:#222}
+  .banner-text h1 em{font-style:normal;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+  .banner-text p{margin-top:8px;font-size:15px;color:#3a2a00}
+  .banner-text .cta{margin-top:14px;display:inline-block;background:#222;color:#fff;padding:10px 18px;border-radius:8px;font-weight:700}
+  .banner-art{position:absolute;right:30px;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(3,72px);gap:12px;z-index:1}
+  .banner-art div{width:72px;height:72px;background:rgba(255,255,255,.9);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+  .banner-art div:nth-child(even){transform:translateY(14px)}
+
+  /* ===== SECTION ===== */
+  .section{background:#fff;border-radius:var(--radius);padding:16px 20px;margin-bottom:16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .section-title{font-size:18px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .section-title small{font-size:13px;font-weight:400;color:var(--muted)}
+
+  /* ===== CATEGORIES ===== */
+  .cats{display:grid;grid-template-columns:repeat(9,1fr);gap:8px}
+  .cat{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 4px;border-radius:10px;transition:background .15s;text-align:center}
+  .cat:hover{background:#FFF7E0}
+  .cat .ic{width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px;background:#FFF4D6;border:2px solid transparent;transition:.15s}
+  .cat span{font-size:13px;line-height:1.3;color:#333}
+  .cat.active .ic{border-color:var(--orange);background:#FFE8C2;transform:translateY(-2px)}
+  .cat.active span{color:var(--orange);font-weight:700}
+
+  /* ===== PRODUCTS ===== */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s;position:relative}
+  .card:hover{box-shadow:0 6px 18px rgba(0,0,0,.1);transform:translateY(-2px)}
+  .card .thumb{aspect-ratio:16/9;background:#eee;overflow:hidden}
+  .card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .card .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card .name{font-weight:600;font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:40px}
+  .card .price{color:var(--red);font-weight:800;font-size:16px}
+  .card .price.free{color:var(--green)}
+  .card .label{align-self:flex-start;font-size:11px;background:#FFF4D6;color:#9A6A00;padding:2px 8px;border-radius:20px;font-weight:600}
+  .card .desc{color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px}
+  .card .buy{margin-top:auto;display:block;text-align:center;background:var(--orange);color:#fff;font-weight:700;padding:8px;border-radius:8px;transition:background .15s}
+  .card:hover .buy{background:var(--orange-dark)}
+  .card .del-card{position:absolute;top:8px;right:8px;background:rgba(208,2,27,.92);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:6px}
+  .empty{text-align:center;color:var(--muted);padding:40px 10px}
+  .empty div{font-size:46px;margin-bottom:8px}
+  .skeleton{background:linear-gradient(90deg,#eee 25%,#f6f6f6 50%,#eee 75%);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:var(--radius);height:300px}
+  @keyframes sk{to{background-position:-200% 0}}
+
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0 36px}
+
+  /* ===== MODAL ===== */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto}
+  .modal{background:#fff;border-radius:12px;width:100%;max-width:520px;box-shadow:0 20px 50px rgba(0,0,0,.3);animation:pop .18s ease-out}
+  .modal.wide{max-width:720px}
+  @keyframes pop{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border);background:var(--yellow);border-radius:12px 12px 0 0}
+  .modal-head h3{font-size:17px}
+  .modal-close{font-size:24px;line-height:1;color:#333;width:32px;height:32px;border-radius:50%}
+  .modal-close:hover{background:rgba(0,0,0,.08)}
+  .modal-body{padding:18px}
+  .modal-foot{padding:12px 18px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-weight:600;margin-bottom:6px}
+  .field label .req{color:var(--red)}
+  .field input,.field select,.field textarea{width:100%;border:1px solid #ccc;border-radius:8px;padding:10px 12px;font-size:14px;font-family:inherit;outline:none;background:#fff}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,136,0,.15)}
+  .field textarea{min-height:84px;resize:vertical}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .err{color:var(--red);font-size:13px;margin-top:6px;min-height:1em}
+  .preview{margin-top:8px;border:1px dashed #ccc;border-radius:8px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:var(--muted);overflow:hidden;background:#fafafa;font-size:13px}
+  .preview img{width:100%;height:100%;object-fit:cover}
+  .btn{padding:10px 18px;border-radius:8px;font-weight:700;font-size:14px}
+  .btn-primary{background:var(--orange);color:#fff}
+  .btn-primary:hover{background:var(--orange-dark)}
+  .btn-ghost{background:#eee;color:#333}
+  .btn-ghost:hover{background:#e2e2e2}
+  .btn-danger{background:var(--red);color:#fff}
+  .btn-danger:hover{background:#a90016}
+  .btn:disabled{opacity:.6;cursor:not-allowed}
+  .notice{background:#FFF7E0;border-left:4px solid var(--yellow);padding:10px 12px;border-radius:6px;font-size:13px;margin-bottom:14px;color:#5a4300}
+
+  .manage-list{display:flex;flex-direction:column;gap:10px;max-height:60vh;overflow-y:auto}
+  .mrow{display:flex;align-items:center;gap:12px;border:1px solid var(--border);border-radius:8px;padding:8px}
+  .mrow img{width:96px;height:54px;object-fit:cover;border-radius:6px;background:#eee;flex-shrink:0}
+  .mrow .info{flex:1;min-width:0}
+  .mrow .info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mrow .info small{color:var(--muted)}
+
+  /* ===== STATUS ===== */
+  .status-box{background:#fff;border-radius:12px;padding:28px 24px;max-width:420px;width:100%;text-align:center;margin-top:12vh;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+  .spinner{width:52px;height:52px;border:5px solid #FFE2A8;border-top-color:var(--orange);border-radius:50%;margin:0 auto 14px;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .status-icon{width:56px;height:56px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff}
+  .status-icon.ok{background:var(--green)}
+  .status-icon.fail{background:var(--red)}
+  .status-box p{font-size:15px;font-weight:600}
+  .status-box small{display:block;color:var(--muted);margin-top:8px}
+  .status-box .btn{margin-top:16px}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:1024px){
+    .grid{grid-template-columns:repeat(3,1fr)}
+    .cats{grid-template-columns:repeat(5,1fr)}
+    .banner-art{display:none}
+  }
+  @media (max-width:768px){
+    .header-inner{flex-wrap:wrap;height:auto;padding:10px 0;gap:10px}
+    .search{order:3;flex-basis:100%;max-width:none}
+    .btn-head .txt{display:none}
+    .btn-post .txt{display:inline}
+    .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    .cats{grid-template-columns:repeat(3,1fr)}
+    .banner{padding:22px 20px;min-height:160px}
+    .banner-text h1{font-size:22px}
+    .card .name{font-size:14px}
+    .card .price{font-size:15px}
+    .logo{font-size:18px}
+    .section{padding:14px 12px}
+  }
+  @media (max-width:380px){
+    .btn-post{padding:0 10px}
+    .cat .ic{width:54px;height:54px;font-size:26px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header>
+  <div class="container header-inner">
+    <a href="#" class="logo" onclick="selectCategory('all');return false;">CHỢ <span>PHẦN MỀM</span></a>
+
+    <div class="search">
+      <input id="searchInput" type="search" placeholder="Tìm phần mềm theo tên..." autocomplete="off">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </div>
+
+    <div class="actions">
+      <span id="adminBadge" class="admin-badge hidden">ADMIN</span>
+      <button class="btn-head" id="btnSettings" title="Cài đặt Admin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span class="txt">Cài đặt Admin</span>
+      </button>
+      <button class="btn-head hidden" id="btnManage" title="Quản lý tin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        <span class="txt">Quản lý tin</span>
+      </button>
+      <button class="btn-head btn-post" id="btnPost">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span class="txt">Đăng tin</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- ===================== BANNER ===================== -->
+  <section class="banner">
+    <div class="banner-text">
+      <span class="tag">🔥 ƯU ĐÃI MỖI NGÀY</span>
+      <h1>Kho phần mềm <em>bản quyền</em><br>& tiện ích giá tốt</h1>
+      <p>Office, công cụ AI, diệt virus, đồ họa... Mua nhanh, kích hoạt liền tay, hỗ trợ tận tình.</p>
+      <a href="#products" class="cta">Khám phá ngay →</a>
+    </div>
+    <div class="banner-art" aria-hidden="true">
+      <div>💻</div><div>🤖</div><div>🛡️</div>
+      <div>🎨</div><div>📊</div><div>🎮</div>
+    </div>
+  </section>
+
+  <!-- ===================== CATEGORIES ===================== -->
+  <section class="section">
+    <div class="section-title">Khám phá danh mục</div>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <!-- ===================== PRODUCTS ===================== -->
+  <section class="section" id="products">
+    <div class="section-title">
+      <span id="listTitle">Tất cả phần mềm</span>
+      <small id="listCount"></small>
+    </div>
+    <div class="grid" id="grid">
+      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> Chợ Phần Mềm · Dữ liệu lưu trữ trên GitHub</footer>
+
+<!-- ===================== MODAL: MẬT KHẨU ===================== -->
+<div class="overlay hidden" id="mPassword">
+  <div class="modal">
+    <div class="modal-head"><h3>🔒 Xác thực Admin</h3><button class="modal-close" data-close>&times;</button></div>
+    <form id="formPassword">
+      <div class="modal-body">
+        <div class="notice">Chỉ Admin mới được đăng tin và quản lý sản phẩm. Vui lòng nhập mật khẩu quản trị.</div>
+        <div class="field">
+          <label for="inpPassword">Mật khẩu Admin</label>
+          <input type="password" id="inpPassword" autocomplete="current-password" required>
+          <div class="err" id="errPassword"></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" data-close>Hủy</button>
+        <button type="submit" class="btn btn-primary">Xác nhận</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== MODAL: CẤU HÌNH GITHUB ===================== -->
+<div class="overlay hidden" id="mSettings">
+  <div class="modal">
+    <div class="modal-head"><h3>⚙️ Cấu hình kết nối GitHub</h3><button class="modal-close" data-close>&times;</button></div>
+    <form id="formSettings">
+      <div class="modal-body">
+        <div class="notice">Thông tin chỉ được lưu trong <b>localStorage</b> của trình duyệt này, không gửi đi đâu ngoài GitHub API.</div>
+        <div class="field">
+          <label for="inpOwner">GitHub Username <span class="req">*</span></label>
+          <input id="inpOwner" placeholder="vd: nguyenvana" required>
+        </div>
+        <div class="field">
+          <label for="inpRepo">Repository Name <span class="req">*</span></label>
+          <input id="inpRepo" placeholder="vd: cho-phan-mem" required>
+        </div>
+        <div class="field">
+          <label for="inpToken">GitHub Personal Access Token (PAT) <span class="req">*</span></label>
+          <input id="inpToken" type="password" placeholder="github_pat_... hoặc ghp_..." autocomplete="off" required>
+          <div class="hint">Token cần quyền <b>Contents: Read and write</b> cho repo này.</div>
+        </div>
+        <div class="err" id="errSettings"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-danger" id="btnLogout">Đăng xuất Admin</button>
+        <button type="button" class="btn btn-ghost" id="btnTest">Kiểm tra kết nối</button>
+        <button type="submit" class="btn btn-primary">Lưu cấu hình</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== MODAL: ĐĂNG TIN ===================== -->
+<div class="overlay hidden" id="mPost">
+  <div class="modal">
+    <div class="modal-head"><h3>📝 Đăng bán phần mềm</h3><button class="modal-close" data-close>&times;</button></div>
+    <form id="formPost">
+      <div class="modal-body">
+        <div class="field">
+          <label for="pName">Tên phần mềm <span class="req">*</span></label>
+          <input id="pName" maxlength="120" required>
+        </div>
+        <div class="field">
+          <label for="pCategory">Danh mục <span class="req">*</span></label>
+          <select id="pCategory" required></select>
+        </div>
+        <div class="field">
+          <label for="pPrice">Giá bán</label>
+          <input id="pPrice" placeholder="vd: 199.000đ hoặc Miễn phí">
+          <div class="hint">Để trống sẽ hiển thị "Miễn phí". Nhập số (199000) sẽ tự định dạng thành 199.000đ.</div>
+        </div>
+        <div class="field">
+          <label for="pImage">Link hình ảnh mô tả</label>
+          <input id="pImage" type="url" placeholder="https://...jpg / png">
+          <div class="preview" id="pPreview">Ảnh xem trước sẽ hiện ở đây</div>
+        </div>
+        <div class="field">
+          <label for="pLink">Đường link mua hàng / tải về <span class="req">*</span></label>
+          <input id="pLink" type="url" placeholder="https://..." required>
+        </div>
+        <div class="field">
+          <label for="pDesc">Mô tả ngắn</label>
+          <textarea id="pDesc" maxlength="500"></textarea>
+        </div>
+        <div class="err" id="errPost"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" data-close>Hủy</button>
+        <button type="submit" class="btn btn-primary">Đăng ngay</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== MODAL: QUẢN LÝ TIN ===================== -->
+<div class="overlay hidden" id="mManage">
+  <div class="modal wide">
+    <div class="modal-head"><h3>📋 Quản lý tin đã đăng</h3><button class="modal-close" data-close>&times;</button></div>
+    <div class="modal-body">
+      <div class="manage-list" id="manageList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TRẠNG THÁI ĐỒNG BỘ ===================== -->
+<div class="overlay hidden" id="mStatus" style="align-items:flex-start">
+  <div class="status-box" id="statusBox"></div>
+</div>
+
+<script>
+/* =====================================================================
+   ⚠️ MẬT KHẨU ADMIN — ĐỔI TẠI DÒNG NGAY BÊN DƯỚI
+   Lưu ý: mật khẩu này nằm trong mã nguồn công khai (ai xem source cũng thấy).
+   Lớp bảo vệ thật sự là GitHub Token — token chỉ nằm trên trình duyệt của bạn.
+   ===================================================================== */
+const ADMIN_PASSWORD = 'admin123';   // <<< ĐỔI MẬT KHẨU TẠI ĐÂY
+
+const DATA_FILE = 'products.json';
+const RELOAD_SECONDS = 30;
+const LS = { admin:'cpm_is_admin', owner:'cpm_gh_owner', repo:'cpm_gh_repo', token:'cpm_gh_token' };
+
+const CATEGORIES = [
+  { name:'Phần mềm học tập',   icon:'📚', bg:'#E3F0FF' },
+  { name:'Phần mềm Tài chính', icon:'💰', bg:'#E6F7EA' },
+  { name:'Phần mềm giải trí',  icon:'🎮', bg:'#F3E8FF' },
+  { name:'Phần mềm đồ họa',    icon:'🎨', bg:'#FFE8EE' },
+  { name:'Phần mềm văn phòng', icon:'📝', bg:'#FFF4D6' },
+  { name:'Công cụ AI',         icon:'🤖', bg:'#E0F7F4' },
+  { name:'Phần mềm bảo mật',   icon:'🛡️', bg:'#E8ECF5' },
+  { name:'Tiện ích hệ thống',  icon:'⚙️', bg:'#F0F0F0' },
+];
+const FALLBACK_IMG = 'https://placehold.co/640x360/FFBA00/333333/png?text=Cho+Phan+Mem';
+
+let products = [];
+let currentCat = 'all';
+let afterLogin = null; // hành động cần làm sau khi xác thực thành công
+
+const $ = (id) => document.getElementById(id);
+
+/* ---------------- Tiện ích ---------------- */
+function esc(s){
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function safeUrl(u){
+  try{ const x = new URL(String(u).trim()); return (x.protocol==='http:'||x.protocol==='https:') ? x.href : ''; }
+  catch{ return ''; }
+}
+function normalize(s){
+  return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').trim();
+}
+function formatPrice(p){
+  const raw = String(p ?? '').trim();
+  if(!raw || /^0+$/.test(raw) || /mi[eễ]n ph[ií]|free/i.test(raw)) return { text:'Miễn phí', free:true };
+  if(/^\d+$/.test(raw)) return { text: Number(raw).toLocaleString('vi-VN') + 'đ', free:false };
+  return { text: raw, free:false };
+}
+function catIcon(name){ return (CATEGORIES.find(c=>c.name===name)||{}).icon || '📦'; }
+
+/* ---- Base64 chuẩn UTF-8 (giữ nguyên tiếng Việt có dấu) ---- */
+function utf8ToBase64(str){
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for(let i=0;i<bytes.length;i+=0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i+0x8000));
+  return btoa(bin);
+}
+function base64ToUtf8(b64){
+  const bin = atob(String(b64).replace(/\s/g,''));
+  const bytes = new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder('utf-8').decode(bytes);
+}
+
+/* ---------------- Trạng thái Admin ---------------- */
+function isAdmin(){ return localStorage.getItem(LS.admin) === '1'; }
+function getConfig(){
+  return { owner:localStorage.getItem(LS.owner)||'', repo:localStorage.getItem(LS.repo)||'', token:localStorage.getItem(LS.token)||'' };
+}
+function hasConfig(){ const c = getConfig(); return !!(c.owner && c.repo && c.token); }
+
+function refreshAdminUI(){
+  const admin = isAdmin();
+  $('btnManage').classList.toggle('hidden', !admin);
+  $('adminBadge').classList.toggle('hidden', !admin);
+  renderProducts();
+}
+
+/* ---------------- Modal ---------------- */
+function openModal(id){ $(id).classList.remove('hidden'); document.body.style.overflow='hidden'; }
+function closeModal(id){
+  $(id).classList.add('hidden');
+  if(![...document.querySelectorAll('.overlay')].some(o=>!o.classList.contains('hidden'))) document.body.style.overflow='';
+}
+document.querySelectorAll('.overlay').forEach(ov=>{
+  ov.addEventListener('click', e=>{
+    if(ov.id==='mStatus') return;
+    if(e.target===ov || e.target.closest('[data-close]')) closeModal(ov.id);
+  });
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape') ['mPassword','mSettings','mPost','mManage'].forEach(closeModal);
+});
+
+function requireAdmin(next){
+  if(isAdmin()){ next(); return; }
+  afterLogin = next;
+  $('inpPassword').value=''; $('errPassword').textContent='';
+  openModal('mPassword');
+  setTimeout(()=>$('inpPassword').focus(), 50);
+}
+
+$('formPassword').addEventListener('submit', e=>{
+  e.preventDefault();
+  if($('inpPassword').value === ADMIN_PASSWORD){
+    localStorage.setItem(LS.admin,'1');
+    closeModal('mPassword');
+    refreshAdminUI();
+    const fn = afterLogin; afterLogin = null;
+    if(fn) fn();
+  }else{
+    $('errPassword').textContent = 'Mật khẩu không đúng. Vui lòng thử lại.';
+    $('inpPassword').select();
+  }
+});
+
+/* ---------------- Cài đặt Admin ---------------- */
+function openSettings(){
+  const c = getConfig();
+  $('inpOwner').value=c.owner; $('inpRepo').value=c.repo; $('inpToken').value=c.token;
+  $('errSettings').textContent=''; $('errSettings').style.color='';
+  openModal('mSettings');
+}
+$('btnSettings').addEventListener('click', ()=>requireAdmin(openSettings));
+
+$('formSettings').addEventListener('submit', e=>{
+  e.preventDefault();
+  localStorage.setItem(LS.owner, $('inpOwner').value.trim());
+  localStorage.setItem(LS.repo,  $('inpRepo').value.trim());
+  localStorage.setItem(LS.token, $('inpToken').value.trim());
+  closeModal('mSettings');
+  toastStatus('ok', 'Đã lưu cấu hình GitHub!', 'Bạn có thể bắt đầu đăng tin.', true);
+});
+
+$('btnTest').addEventListener('click', async ()=>{
+  const cfg = { owner:$('inpOwner').value.trim(), repo:$('inpRepo').value.trim(), token:$('inpToken').value.trim() };
+  const el = $('errSettings');
+  if(!cfg.owner||!cfg.repo||!cfg.token){ el.style.color=''; el.textContent='Vui lòng nhập đủ 3 thông số.'; return; }
+  el.style.color='#777'; el.textContent='Đang kiểm tra...';
+  try{
+    const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}`, { headers: ghHeaders(cfg.token), cache:'no-store' });
+    if(!res.ok) throw new Error(await ghErrorText(res));
+    const info = await res.json();
+    if(info.permissions && !info.permissions.push) throw new Error('Token không có quyền ghi vào repo này.');
+    el.style.color='var(--green)'; el.textContent=`✔ Kết nối thành công tới ${info.full_name}`;
+  }catch(err){ el.style.color=''; el.textContent='✖ '+err.message; }
+});
+
+$('btnLogout').addEventListener('click', ()=>{
+  const wipe = confirm('Đăng xuất Admin.\n\nBấm OK để XÓA LUÔN cấu hình GitHub (token) khỏi trình duyệt này.\nBấm Cancel để chỉ đăng xuất, giữ lại cấu hình.');
+  localStorage.removeItem(LS.admin);
+  if(wipe){ localStorage.removeItem(LS.owner); localStorage.removeItem(LS.repo); localStorage.removeItem(LS.token); }
+  closeModal('mSettings');
+  refreshAdminUI();
+});
+
+/* ---------------- Đăng tin ---------------- */
+function openPost(){
+  if(!hasConfig()){ openSettings(); $('errSettings').textContent='Vui lòng cấu hình GitHub trước khi đăng tin.'; return; }
+  $('formPost').reset(); $('errPost').textContent='';
+  $('pPreview').innerHTML='Ảnh xem trước sẽ hiện ở đây';
+  openModal('mPost');
+  setTimeout(()=>$('pName').focus(), 50);
+}
+$('btnPost').addEventListener('click', ()=>requireAdmin(openPost));
+
+$('pCategory').innerHTML = CATEGORIES.map(c=>`<option value="${esc(c.name)}">${c.icon} ${esc(c.name)}</option>`).join('');
+
+$('pImage').addEventListener('input', ()=>{
+  const url = safeUrl($('pImage').value);
+  const box = $('pPreview');
+  if(!url){ box.innerHTML = $('pImage').value.trim() ? 'Link ảnh không hợp lệ' : 'Ảnh xem trước sẽ hiện ở đây'; return; }
+  box.innerHTML = 'Đang tải ảnh...';
+  const img = new Image();
+  img.onload = ()=>{ box.innerHTML=''; box.appendChild(img); };
+  img.onerror = ()=>{ box.innerHTML = '⚠️ Không tải được ảnh từ link này'; };
+  img.alt = 'Xem trước'; img.src = url;
+});
+
+$('formPost').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const name = $('pName').value.trim();
+  const link = safeUrl($('pLink').value);
+  const imgRaw = $('pImage').value.trim();
+  const image = imgRaw ? safeUrl(imgRaw) : '';
+  if(!name){ $('errPost').textContent='Vui lòng nhập tên phần mềm.'; return; }
+  if(!link){ $('errPost').textContent='Link mua hàng / tải về phải bắt đầu bằng http:// hoặc https://'; return; }
+  if(imgRaw && !image){ $('errPost').textContent='Link hình ảnh không hợp lệ.'; return; }
+
+  const item = {
+    id: 'p' + Date.now(),
+    name,
+    category: $('pCategory').value,
+    price: $('pPrice').value.trim() || 'Miễn phí',
+    image,
+    link,
+    description: $('pDesc').value.trim(),
+    createdAt: new Date().toISOString()
+  };
+  closeModal('mPost');
+  await syncToGitHub(list => [item, ...list], `Đăng tin: ${name}`);
+});
+
+/* ---------------- Quản lý tin ---------------- */
+function renderManage(){
+  const box = $('manageList');
+  if(!products.length){ box.innerHTML = '<div class="empty"><div>📭</div>Chưa có tin nào.</div>'; return; }
+  box.innerHTML = products.map(p=>`
+    <div class="mrow">
+      <img src="${esc(safeUrl(p.image)||FALLBACK_IMG)}" alt="" onerror="this.src='${FALLBACK_IMG}'">
+      <div class="info">
+        <b>${esc(p.name)}</b>
+        <small>${catIcon(p.category)} ${esc(p.category)} · ${esc(formatPrice(p.price).text)}</small>
+      </div>
+      <button class="btn btn-danger" data-del="${esc(p.id)}">Xóa</button>
+    </div>`).join('');
+}
+$('btnManage').addEventListener('click', ()=>requireAdmin(()=>{ renderManage(); openModal('mManage'); }));
+$('manageList').addEventListener('click', e=>{
+  const b = e.target.closest('[data-del]'); if(b) deleteProduct(b.dataset.del);
+});
+
+async function deleteProduct(id){
+  if(!isAdmin()) return;
+  if(!hasConfig()){ openSettings(); $('errSettings').textContent='Vui lòng cấu hình GitHub trước.'; return; }
+  const p = products.find(x=>String(x.id)===String(id));
+  if(!confirm(`Xóa sản phẩm "${p ? p.name : id}"?\nThao tác sẽ cập nhật trực tiếp lên GitHub.`)) return;
+  closeModal('mManage');
+  await syncToGitHub(list => list.filter(x=>String(x.id)!==String(id)), `Xóa tin: ${p ? p.name : id}`);
+}
+
+/* =====================================================================
+   GITHUB REST API
+   GET/PUT https://api.github.com/repos/{owner}/{repo}/contents/products.json
+   ===================================================================== */
+function ghHeaders(token){
+  return { 'Authorization':'Bearer '+token, 'Accept':'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28' };
+}
+function ghContentsUrl(cfg){
+  return `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${DATA_FILE}`;
+}
+async function ghErrorText(res){
+  let msg = '';
+  try{ msg = (await res.json()).message || ''; }catch{}
+  if(res.status===401) return 'Token không hợp lệ hoặc đã hết hạn (401).';
+  if(res.status===403) return 'Token không đủ quyền hoặc bị giới hạn tốc độ (403). ' + msg;
+  if(res.status===404) return 'Không tìm thấy repo/file. Kiểm tra lại Username, Repository và quyền của token (404).';
+  if(res.status===409) return 'Xung đột phiên bản file (409).';
+  if(res.status===422) return 'Dữ liệu gửi lên không hợp lệ (422). ' + msg;
+  return `Lỗi GitHub ${res.status}: ${msg}`;
+}
+
+async function ghGetProducts(cfg){
+  const res = await fetch(ghContentsUrl(cfg) + '?t=' + Date.now(), { headers: ghHeaders(cfg.token), cache:'no-store' });
+  if(res.status===404){
+    // Chỉ coi là "file chưa tồn tại" nếu repo vẫn truy cập được
+    const r = await fetch(`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}`, { headers: ghHeaders(cfg.token), cache:'no-store' });
+    if(r.ok) return { sha:null, list:[] };
+    throw new Error(await ghErrorText(r));
+  }
+  if(!res.ok) throw new Error(await ghErrorText(res));
+  const data = await res.json();
+  let list = [];
+  const text = base64ToUtf8(data.content || '').trim();
+  if(text){
+    try{ list = JSON.parse(text); }catch{ throw new Error('File products.json trên GitHub đang bị lỗi định dạng JSON.'); }
+  }
+  if(!Array.isArray(list)) throw new Error('products.json phải là một mảng [ ... ].');
+  return { sha:data.sha, list };
+}
+
+async function ghPutProducts(cfg, list, sha, message){
+  const body = { message, content: utf8ToBase64(JSON.stringify(list, null, 2) + '\n') };
+  if(sha) body.sha = sha;
+  const res = await fetch(ghContentsUrl(cfg), {
+    method:'PUT', headers:{ ...ghHeaders(cfg.token), 'Content-Type':'application/json' }, body: JSON.stringify(body)
+  });
+  if(!res.ok){ const e = new Error(await ghErrorText(res)); e.status = res.status; throw e; }
+  return res.json();
+}
+
+async function syncToGitHub(mutate, message){
+  const cfg = getConfig();
+  showStatus('loading', 'Đang đẩy dữ liệu lên GitHub...', 'Vui lòng không đóng trang.');
+  try{
+    let newList, lastErr;
+    for(let attempt=0; attempt<3; attempt++){
+      try{
+        const { sha, list } = await ghGetProducts(cfg);   // 1. lấy sha + dữ liệu mới nhất
+        newList = mutate(list);                            // 2. thêm / xóa
+        await ghPutProducts(cfg, newList, sha, message);   // 3. ghi đè file
+        lastErr = null; break;
+      }catch(err){
+        lastErr = err;
+        if(err.status===409 || err.status===422){ await new Promise(r=>setTimeout(r, 800)); continue; } // sha cũ -> thử lại
+        throw err;
+      }
+    }
+    if(lastErr) throw lastErr;
+
+    products = newList;     // cập nhật giao diện ngay, không cần chờ GitHub Pages build
+    renderProducts();
+    startCountdown();
+  }catch(err){
+    showStatus('fail', 'Không thể lưu lên GitHub', err.message, true);
+  }
+}
+
+/* ---------------- Hộp trạng thái ---------------- */
+function showStatus(type, title, sub, closable){
+  const box = $('statusBox');
+  const icon = type==='loading' ? '<div class="spinner"></div>'
+             : `<div class="status-icon ${type==='ok'?'ok':'fail'}">${type==='ok'?'✓':'!'}</div>`;
+  box.innerHTML = `${icon}<p>${esc(title)}</p>${sub?`<small id="statusSub">${esc(sub)}</small>`:''}
+    ${closable?'<button class="btn btn-primary" id="statusClose">Đóng</button>':''}`;
+  openModal('mStatus');
+  if(closable) $('statusClose').onclick = ()=>closeModal('mStatus');
+}
+function toastStatus(type, title, sub){
+  showStatus(type, title, sub, true);
+  setTimeout(()=>closeModal('mStatus'), 1800);
+}
+let countdownTimer = null;
+function startCountdown(){
+  let s = RELOAD_SECONDS;
+  showStatus('ok', 'Thành công! Dữ liệu đã được lưu lên GitHub.', `Trang web sẽ tự làm mới sau ${s} giây.`, true);
+  $('statusClose').textContent = 'Đóng (vẫn tự làm mới)';
+  clearInterval(countdownTimer);
+  countdownTimer = setInterval(()=>{
+    s--;
+    const sub = $('statusSub');
+    if(sub) sub.textContent = `Trang web sẽ tự làm mới sau ${s} giây.`;
+    if(s<=0){ clearInterval(countdownTimer); location.reload(); }
+  }, 1000);
+}
+
+/* ---------------- Danh mục ---------------- */
+function renderCategories(){
+  const all = [{ name:'all', label:'Tất cả', icon:'🏪', bg:'#FFF4D6' }, ...CATEGORIES.map(c=>({ ...c, label:c.name }))];
+  $('cats').innerHTML = all.map(c=>`
+    <a href="#products" class="cat ${currentCat===c.name?'active':''}" data-cat="${esc(c.name)}">
+      <div class="ic" style="background:${c.bg}">${c.icon}</div>
+      <span>${esc(c.label)}</span>
+    </a>`).join('');
+}
+function selectCategory(name){ currentCat = name; renderCategories(); renderProducts(); }
+$('cats').addEventListener('click', e=>{
+  const a = e.target.closest('[data-cat]'); if(!a) return;
+  e.preventDefault();
+  selectCategory(a.dataset.cat);
+  $('products').scrollIntoView({ behavior:'smooth', block:'start' });
+});
+
+/* ---------------- Sản phẩm ---------------- */
+function renderProducts(){
+  const q = normalize($('searchInput').value);
+  const list = products.filter(p =>
+    (currentCat==='all' || p.category===currentCat) &&
+    (!q || normalize(p.name).includes(q))
+  );
+  $('listTitle').textContent = currentCat==='all' ? 'Tất cả phần mềm' : currentCat;
+  $('listCount').textContent = `${list.length} sản phẩm`;
+
+  if(!list.length){
+    $('grid').innerHTML = `<div class="empty" style="grid-column:1/-1"><div>🔍</div>Không tìm thấy phần mềm phù hợp.</div>`;
+    return;
+  }
+  const admin = isAdmin();
+  $('grid').innerHTML = list.map(p=>{
+    const price = formatPrice(p.price);
+    const link = safeUrl(p.link) || '#';
+    return `
+    <a class="card" href="${esc(link)}" target="_blank" rel="noopener noreferrer" title="${esc(p.name)}">
+      <div class="thumb"><img loading="lazy" src="${esc(safeUrl(p.image)||FALLBACK_IMG)}" alt="${esc(p.name)}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'"></div>
+      ${admin ? `<button class="del-card" data-del="${esc(p.id)}" title="Xóa sản phẩm">✕ Xóa</button>` : ''}
+      <div class="body">
+        <div class="name">${esc(p.name)}</div>
+        <div class="price ${price.free?'free':''}">${esc(price.text)}</div>
+        <span class="label">${catIcon(p.category)} ${esc(p.category)}</span>
+        <div class="desc">${esc(p.description)}</div>
+        <span class="buy">Xem / Mua ngay</span>
+      </div>
+    </a>`;
+  }).join('');
+}
+$('grid').addEventListener('click', e=>{
+  const b = e.target.closest('[data-del]');
+  if(b){ e.preventDefault(); e.stopPropagation(); deleteProduct(b.dataset.del); }
+});
+$('searchInput').addEventListener('input', renderProducts);
+
+async function loadProducts(){
+  try{
+    const res = await fetch(DATA_FILE + '?v=' + Date.now(), { cache:'no-store' });
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const data = await res.json();
+    products = Array.isArray(data) ? data : [];
+  }catch(err){
+    console.error('Không tải được products.json:', err);
+    products = [];
+    $('grid').innerHTML = `<div class="empty" style="grid-column:1/-1"><div>⚠️</div>Không tải được dữ liệu sản phẩm.<br><small>Hãy chắc chắn file products.json nằm cùng thư mục với index.html (mở qua GitHub Pages hoặc máy chủ web, không mở trực tiếp file).</small></div>`;
+    return;
+  }
+  renderProducts();
+}
+
+/* ---------------- Khởi động ---------------- */
+$('year').textContent = new Date().getFullYear();
+renderCategories();
+refreshAdminUI();
+loadProducts();
+</script>
+</body>
+</html>
