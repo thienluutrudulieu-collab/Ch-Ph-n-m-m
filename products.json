@@ -1,15 +1,5 @@
 [
   {
-    "id": "p1700000000001",
-    "name": "Microsoft Office 365 Personal - 1 năm",
-    "category": "Phần mềm văn phòng",
-    "price": "499.000đ",
-    "image": "https://placehold.co/640x360/FF8800/FFFFFF/png?text=Office+365",
-    "link": "https://www.microsoft.com/microsoft-365",
-    "description": "Bộ ứng dụng Word, Excel, PowerPoint, Outlook bản quyền chính hãng kèm 1TB OneDrive. Kích hoạt nhanh, hỗ trợ cài đặt từ xa.",
-    "createdAt": "2026-11-20T08:00:00.000Z"
-  },
-  {
     "id": "p1700000000002",
     "name": "ChatGPT Plus - Tài khoản 1 tháng",
     "category": "Công cụ AI",
